@@ -1,0 +1,50 @@
+@model List<BooksEntity>
+
+@{
+    ViewData["Title"] = "Books";
+}
+
+<h2>Books</h2>
+
+<div class="row mb-3">
+    <div class="col-md-12">
+        <a asp-action="Create" asp-controller="Book" class="btn btn-success">Create Book</a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        @if (Model == null || !Model.Any())
+        {
+            <div class="alert alert-info">No books found.</div>
+        }
+        else
+        {
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Book Title</th>
+                        <th>Author Name</th>
+                        <th>ISBN</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach(var item in Model)
+                    {
+                        <tr>
+                            <td>@item.Title</td>
+                            <td>@item.Author</td>
+                            <td>@item.ISBN</td>
+                            <td>
+                                <a asp-action="Details" asp-route-id="@item.id" class="btn btn-info btn-sm">Details</a>
+                                <a asp-action="Edit" asp-route-id="@item.id" class="btn btn-warning btn-sm">Edit</a>
+                                <a asp-action="Delete" asp-route-id="@item.id" class="btn btn-danger btn-sm">Delete</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>
